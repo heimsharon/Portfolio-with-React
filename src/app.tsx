@@ -10,22 +10,21 @@ import './styles/index.css';
 
 export default function App() {
     return (
-        <>
-
+        <div className="app-shell">
             <Header />
 
-            <Routes>
-
-                <Route path="/" element={<Navigate to="/about-me" />} />
-                <Route path="/about-me" element={<AboutMe />} />
-                <Route path="/portfolio" element={<Portfolio />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/resume" element={<Resume />} />
-                {/* Fallback for undefined routes */}
-                <Route path="*" element={<h1>404 - Page Not Found</h1>} />
-            </Routes>
+            <main className="page-main">
+                <Routes>
+                    <Route path="/" element={<Navigate to="/about-me" />} />
+                    <Route path="/about-me" element={<AboutMe />} />
+                    <Route path="/portfolio" element={<Portfolio />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/resume" element={<Resume />} />
+                    <Route path="*" element={<h1 className="page-not-found">404 - Page Not Found</h1>} />
+                </Routes>
+            </main>
 
             <Footer />
-        </>
+        </div>
     );
 }

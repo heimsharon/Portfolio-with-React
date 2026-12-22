@@ -26,7 +26,7 @@ export default function AboutMe() {
                     intention.
                 </p>
                 <p>
-                    I went on to graduated from the Full Stack Web Development Boot Camp
+                    I graduated from the Full Stack Web Development Boot Camp
                     at the University of Florida, where I built modern, responsive, full
                     stack applications using industry-standard tools and practices.
                 </p>

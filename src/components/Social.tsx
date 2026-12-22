@@ -20,15 +20,6 @@ export default function Social() {
             >
                 LinkedIn
             </a>
-            {/* Stack Overflow profile link */}
-            <a
-                href="https://stackoverflow.com/users/29979284/sharon-heim"
-                target="_blank"
-                className="social__link social__link--stackoverflow"
-                rel="noopener noreferrer"
-            >
-                Stack Overflow
-            </a>
         </div>
     );
 }

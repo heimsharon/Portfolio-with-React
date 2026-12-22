@@ -2,7 +2,7 @@
       Header Styles
   ==========================*/
 header {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   width: 100%;
@@ -20,7 +20,7 @@ header h1 {
   color: var(--light);
   background-color: var(--secondary);
   padding: 5px 10px;
-  font: size 3.5rem;
+  font-size: 3.5rem;
 }
 
 header nav a {
@@ -31,6 +31,11 @@ header nav a {
 }
 
 header nav a:hover {
+  background-color: var(--accent);
+  color: var(--primary);
+}
+
+header nav a.active {
   background-color: var(--accent);
   color: var(--primary);
 }

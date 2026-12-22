@@ -49,13 +49,13 @@ This portfolio is a single-page application (SPA) built using React and Vite. It
 - **Portfolio:** Six featured projects with titles, GitHub links, and deployed app links.
 - **Contact Form:** Name, email, and message fields with validation.
 - **Resume:** Downloadable resume and a list of technical proficiencies.
-- **Footer:** Social links to GitHub, LinkedIn, and Stack Overflow.
+- **Footer:** Social links to GitHub and LinkedIn.
 
 ---
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Node.js](https://nodejs.org/) (v20.19.0 or later within v20, or v22.12.0 and later)
 - [npm](https://www.npmjs.com/) (comes with Node.js)
 - A modern web browser
 
@@ -85,7 +85,7 @@ This portfolio is a single-page application (SPA) built using React and Vite. It
 
     ```bash
     git clone https://github.com/heimsharon/Portfolio-with-React.git
-    cd portfolio-with-react
+    cd Portfolio-with-React
     ```
 
 2. **Install dependencies:**
@@ -114,6 +114,19 @@ This portfolio is a single-page application (SPA) built using React and Vite. It
 - View project details and links in the Portfolio section.
 - Submit a message using the Contact form (client-side validation included).
 - Download the resume from the Resume section.
+
+Contact submissions use Netlify Forms. Form detection must be enabled for the
+Netlify site; the Vite development server does not process submissions.
+
+Other useful commands:
+
+```bash
+npm run build       # Type-check and create a production build in dist/
+npm run preview     # Preview the production build locally
+npm run type-check  # Check TypeScript without building
+```
+
+Run `npm run build` before `npm run preview`.
 
 ---
 

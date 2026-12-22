@@ -3,7 +3,6 @@
   ==========================*/
 * {
   margin: 0;
-  padding: 20px;
   box-sizing: border-box;
 }
 
@@ -31,6 +30,24 @@ body {
   color: var(--dark);
   background-color: var(--light);
   scroll-behavior: smooth;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+.page-not-found {
+  min-height: calc(100vh - 160px);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
 }
 
 h1,
@@ -152,34 +169,27 @@ a:hover {
 
   header {
     flex-direction: column;
-    /* Stack the header content vertically */
     align-items: center;
-    /* Center align the items */
-    padding: 10px;
-    /* Adjust padding for smaller screens */
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
   }
 
   header nav {
     display: flex;
-    flex-direction: column;
-    /* Stack the navigation links vertically */
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    /* Center align the links */
-    gap: 10px;
-    /* Add spacing between links */
+    justify-content: center;
+    gap: 2px;
   }
 
   header nav a {
-    padding: 10px 0;
-    /* Adjust padding for better spacing */
-    font-size: 1.2rem;
-    /* Adjust font size for smaller screens */
-  }
-
-  /* Add margin to the content below the header */
-  body {
-    margin-top: calc(10px + 100px);
-    /* Adjust based on the header's height */
+    padding: 6px 8px;
+    font-size: 0.95rem;
   }
 
   .section {

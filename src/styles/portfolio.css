@@ -4,8 +4,9 @@
 
 .portfolio {
     text-align: center;
-    padding: 20px;
-    margin: 20px 0;
+    padding: 40px 20px;
+    min-height: calc(100vh - 160px);
+    background: #00101e url('/assets/images/VS%20Code%20Dash.png') center / cover no-repeat;
 }
 
 .portfolio__title {
@@ -117,7 +118,7 @@
 }
 
 .portfolio__item--aqua-buddy {
-    background-image: url("https://images.pexels.com/photos/327090/pexels-photo-327090.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1");
+    background-image: url('/assets/images/flat-lay-desk.avif');
 }
 
 .portfolio__item--seo-optimization {

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export default function Header() {
     return (
@@ -6,11 +6,11 @@ export default function Header() {
 
             <h1>Sharon Heim</h1>
 
-            <nav>
-                <Link to="/about-me">About Me</Link>
-                <Link to="/portfolio">Portfolio</Link>
-                <Link to="/contact">Contact</Link>
-                <Link to="/resume">Resume</Link>
+            <nav aria-label="Main navigation">
+                <NavLink to="/about-me">About Me</NavLink>
+                <NavLink to="/portfolio">Portfolio</NavLink>
+                <NavLink to="/contact">Contact</NavLink>
+                <NavLink to="/resume">Resume</NavLink>
             </nav>
         </header>
     );

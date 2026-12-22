@@ -42,14 +42,6 @@
     background-color: #0099d9;
 }
 
-.social__link--stackoverflow {
-    background-color: #f48024;
-}
-
-.social__link--stackoverflow:hover {
-    background-color: #ff9a47;
-}
-
 /* Footer Component Styles */
 .footer {
     position: relative;
@@ -89,14 +81,12 @@
 
 /* Override platform colors in footer */
 .footer .social__link--github,
-.footer .social__link--linkedin,
-.footer .social__link--stackoverflow {
+.footer .social__link--linkedin {
     background-color: transparent;
 }
 
 .footer .social__link--github:hover,
-.footer .social__link--linkedin:hover,
-.footer .social__link--stackoverflow:hover {
+.footer .social__link--linkedin:hover {
     background-color: transparent;
     color: var(--secondary);
 }

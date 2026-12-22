@@ -1,4 +1,5 @@
-import { useState, FormEvent, FocusEvent } from 'react';
+import { useState } from 'react';
+import type { FormEvent, FocusEvent } from 'react';
 
 export default function Contact() {
     const [formErrors, setFormErrors] = useState({
@@ -15,6 +16,7 @@ export default function Contact() {
 
     const [error, setError] = useState('');
     const [success, setSuccess] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     // Helper function to validate email format
     const validateEmail = (email: string) => {
@@ -48,21 +50,32 @@ export default function Contact() {
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
-        // Check if any fields are empty
-        if (!formData.name || !formData.email || !formData.message) {
+        if (
+            !formData.name.trim() ||
+            !formData.email.trim() ||
+            !formData.message.trim()
+        ) {
             setError('All fields are required.');
             return;
         }
         setError('');
+        setSuccess(false);
+        setIsSubmitting(true);
 
         const form = e.target as HTMLFormElement;
         const formDataForSubmission = new FormData(form);
+        const body = new URLSearchParams(
+            Array.from(formDataForSubmission.entries()).map(([name, value]) => [
+                name,
+                String(value),
+            ])
+        );
 
         try {
             const response = await fetch('/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams(formDataForSubmission as any).toString(),
+                body: body.toString(),
             });
 
             if (response.ok) {
@@ -71,8 +84,10 @@ export default function Contact() {
             } else {
                 setError('Failed to Send Message. Please Try Again.');
             }
-        } catch (error) {
+        } catch {
             setError('Network Error. Please Try Again');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -113,13 +128,20 @@ export default function Contact() {
                             name="name"
                             placeholder="Your Name"
                             className="contact__input"
+                            required
+                            aria-invalid={Boolean(formErrors.name)}
                             value={formData.name}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
+                            onChange={(e) => {
+                                setFormData((previous) => ({
+                                    ...previous,
                                     name: e.target.value,
-                                })
-                            }
+                                }));
+                                setFormErrors((previous) => ({
+                                    ...previous,
+                                    name: '',
+                                }));
+                                setSuccess(false);
+                            }}
                             onBlur={handleBlur}
                         />
 
@@ -134,13 +156,20 @@ export default function Contact() {
                             name="email"
                             placeholder="Your Email"
                             className="contact__input"
+                            required
+                            aria-invalid={Boolean(formErrors.email)}
                             value={formData.email}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
+                            onChange={(e) => {
+                                setFormData((previous) => ({
+                                    ...previous,
                                     email: e.target.value,
-                                })
-                            }
+                                }));
+                                setFormErrors((previous) => ({
+                                    ...previous,
+                                    email: '',
+                                }));
+                                setSuccess(false);
+                            }}
                             onBlur={handleBlur}
                         />
 
@@ -154,13 +183,20 @@ export default function Contact() {
                             name="message"
                             placeholder="Your Message"
                             className="contact__textarea"
+                            required
+                            aria-invalid={Boolean(formErrors.message)}
                             value={formData.message}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
+                            onChange={(e) => {
+                                setFormData((previous) => ({
+                                    ...previous,
                                     message: e.target.value,
-                                })
-                            }
+                                }));
+                                setFormErrors((previous) => ({
+                                    ...previous,
+                                    message: '',
+                                }));
+                                setSuccess(false);
+                            }}
                             onBlur={handleBlur}
                         ></textarea>
 
@@ -182,8 +218,12 @@ export default function Contact() {
                             </p>
                         )}
 
-                        <button type="submit" className="contact__button">
-                            Send
+                        <button
+                            type="submit"
+                            className="contact__button"
+                            disabled={isSubmitting}
+                        >
+                            {isSubmitting ? 'Sending...' : 'Send'}
                         </button>
                     </form>
                 </div>

@@ -31,9 +31,8 @@ export default function Resume() {
                 <p className="resume__description">
                     Download my{' '}
                     <a
-                        href="https://docs.google.com/document/d/1f4lbETwKA1RQQddepxXzhfaZ-v9Jysc8j33ZMxCNJ1c/edit?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/Sharon%20Heim%20Resume.pdf"
+                        download
                         className="resume__link"
                         aria-label="Download Sharon Heim's resume as a PDF"
                     >

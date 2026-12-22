@@ -6,14 +6,15 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    min-height: 100vh;
+    min-height: calc(100vh - 160px);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
     color: var(--light);
     text-align: center;
     padding: 20px;
-    padding-top: 80px;
 }
 
 .about-me__content {
@@ -61,11 +62,15 @@
 }
 
 .about-me__image {
-    position: absolute;
-    top: 80px;
-    left: 20px;
+    align-self: flex-start;
     width: 150px;
     height: 160px;
     border-radius: 50%;
-    z-index: 10;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .about-me__content {
+        max-width: 100%;
+    }
 }
